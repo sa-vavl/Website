@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика ЕГЭ/ОГЭ | Светлая сторона знаний</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        :root {
+            --primary: #4f46e5; /* Индиго */
+            --bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --card-bg: #f8fafc;
+            --border: #e2e8f0;
+            --accent: #f43f5e;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text-main); transition: 0.5s; }
+        h1, h2 { font-family: 'Outfit', sans-serif; }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 10%; background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px); position: sticky; top:0; z-index:100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight:800; font-size:1.5rem; color: var(--primary); font-family:'Outfit'; }
+        
+        .switch-btn {
+            padding: 0.6rem 1.2rem; border-radius: 99px;
+            text-decoration: none; font-weight: 600; font-size: 0.8rem;
+            background: #f1f5f9; color: #0f172a; transition: 0.3s;
+            border: 1px solid var(--border);
+        }
+        .switch-btn:hover { background: #e2e8f0; transform: translateY(-1px); }
+
+        .enroll-btn {
+            padding: 0.6rem 1.5rem; border-radius: 99px;
+            text-decoration: none; font-weight: 700; font-size: 0.8rem;
+            background: var(--primary); color: white; transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            margin-left: 1rem;
+        }
+        .enroll-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .hero {
+            height: 80vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(circle at top right, #e0e7ff, transparent);
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 1rem; color: #1e293b; }
+        .hero p { max-width: 600px; color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem; }
+
+        .btn-main {
+            padding: 1rem 2.5rem; background: var(--primary); color: white;
+            text-decoration: none; border-radius: 12px; font-weight: 700;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4); transition: 0.3s;
+        }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.5); }
+
+        .grid { padding: 5rem 10%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { padding: 2.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">MATH.EDU</div>
+        <div style="display: flex; align-items: center;">
+            <a href="cs.html" class="switch-btn">Перейти к Информатике →</a>
+            <a href="#" class="enroll-btn">Записаться на занятия</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Абсолютная <br>Математика</h1>
+        <p>Для тех, кто ценит логику и точность. От базовых уравнений до сложнейших параметров ЕГЭ.</p>
+        <a href="#" class="btn-main">Записаться сейчас</a>
+    </section>
+
+    <section class="grid">
+        <div class="card">
+            <h3>Алгебра</h3>
+            <p style="color:var(--text-muted); margin-top:1rem;">Функции, логарифмы и всё, что нужно для 100 баллов.</p>
+        </div>
+        <div class="card">
+            <h3>Геометрия</h3>
+            <p style="color:var(--text-muted); margin-top:1rem;">Планиметрия и стереометрия без зубрёжки формул.</p>
+        </div>
+    </section>
+
+    <!-- Modal Registration -->
+    <div id="enrollModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Записаться</h2>
+            <p>Оставь свои контакты, и мы подберем программу обучения специально для тебя.</p>
+            
+            <form id="enrollForm">
+                <div class="form-group">
+                    <label>ИМЯ</label>
+                    <input type="text" name="name" placeholder="Как к тебе обращаться?" required>
+                </div>
+                <div class="form-group">
+                    <label>ТЕЛЕГРАМ / ТЕЛЕФОН</label>
+                    <input type="text" name="contact" placeholder="@username или +7..." required>
+                </div>
+                <div class="form-group">
+                    <label>КАКОЙ ВОПРОС ИНТЕРЕСУЕТ?</label>
+                    <textarea name="message" rows="3" placeholder="Например: подготовка к ЕГЭ с нуля"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Отправить заявку</button>
+                <div id="formStatus"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
